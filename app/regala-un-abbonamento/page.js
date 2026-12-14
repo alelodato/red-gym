@@ -92,7 +92,7 @@ export default function RegalaUnAbbonamentoPage() {
       {/* 1. HERO */}
       <section className="relative overflow-hidden bg-brand-black">
         <Image
-          src="/sala-red-gym.jpg"
+          src="/palestra1.webp"
           alt="La sala di Red Gym a Fonte Nuova"
           fill
           priority
