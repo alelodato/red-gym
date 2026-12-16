@@ -89,16 +89,22 @@ const REASONS = [
   {
     kicker: "La palestra",
     title: "Sale fitness moderne",
+    image: "/palestra2.webp", // foto della sezione "Sala pesi" in app/about/page.js
+    alt: "Sala pesi Red Gym a Fonte Nuova",
     text: "Spazi ampi attrezzati con macchinari professionali: in sala pesi un'ampia gamma di macchine Panatta, più sala Olicrom e sala funzionale.",
   },
   {
     kicker: "I corsi",
     title: "Boxe, kickboxing e arti marziali",
+    image: "/boxe.png", // foto della sezione Boxe in app/courses/page.js
+    alt: "Corso di boxe Red Gym",
     text: "Per gli appassionati degli sport da combattimento: boxe, kickboxing, MMA e arti marziali. E poi yoga, ginnastica posturale e allenamento funzionale.",
   },
   {
     kicker: "Il team",
     title: "Istruttori qualificati",
+    image: "/community.jpeg", // foto della sezione Community in app/page.js
+    alt: "Istruttori e allievi della community Red Gym",
     text: "Ogni corso è seguito da istruttori certificati, con anni di esperienza e la passione per quello che fanno.",
   },
 ];
@@ -221,7 +227,18 @@ export default function RegalaUnAbbonamentoPage() {
               <div key={r.title} className="border-t-4 border-brand-red pt-5">
                 <p className="section-title text-sm text-brand-red">{r.kicker}</p>
                 <h3 className="font-heading uppercase tracking-wide text-xl sm:text-2xl mt-1">{r.title}</h3>
-                <p className="mt-3 text-black/70 leading-relaxed">{r.text}</p>
+                {/* Riquadro foto con lo stesso stile delle card della home */}
+                <div className="mt-4 relative overflow-hidden rounded-xl shadow-soft h-[250px] md:h-[220px]">
+                  <Image
+                    src={r.image}
+                    alt={r.alt}
+                    fill
+                    sizes="(min-width: 640px) 33vw, 100vw"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-black/10" />
+                </div>
+                <p className="mt-4 text-black/70 leading-relaxed">{r.text}</p>
               </div>
             ))}
           </div>
