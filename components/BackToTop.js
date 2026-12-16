@@ -20,8 +20,10 @@ export default function BackToTop() {
     <button
       onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
       aria-label="Torna su"
+      // Sulle pagine con la barra fissa mobile (--sticky-bar-h) resta sopra la barra.
+      style={{ bottom: "calc(var(--sticky-bar-h, 0px) + 1.5rem)" }}
       className="
-        fixed bottom-6 right-6 z-50
+        fixed right-6 z-50
         h-12 w-12 rounded-full
         bg-brand-red text-white
         shadow-lg
