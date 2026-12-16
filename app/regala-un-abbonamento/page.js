@@ -73,7 +73,7 @@ function PinIcon({ className = "h-5 w-5" }) {
 const STEPS = [
   { n: "1", title: "Scrivici su WhatsApp", text: "Mandaci un messaggio: ti aiutiamo a scegliere." },
   { n: "2", title: "Scegli la durata dell'abbonamento", text: "1, 3, 6 o 12 mesi: decidi tu quale abbonamento regalare." },
-  { n: "3", title: "Ritira il tuo buono regalo", text: "Passa in palestra a Fonte Nuova e ritira il buono, pronto da regalare." },
+  { n: "3", title: "Ritira il tuo buono regalo", text: "Passa in palestra e ritira il buono, pronto da regalare." },
 ];
 
 // Durate presenti in app/pricing/page.js
