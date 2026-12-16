@@ -37,6 +37,10 @@ const MAPS_URL =
 const SECTION = "py-16 sm:py-20 lg:py-24";
 const CONTAINER = "mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8";
 
+// Tipografia dei titoli di sezione, come SectionHead in app/page.js
+const KICKER = "section-title text-brand-red text-sm";
+const SECTION_TITLE = "font-heading uppercase tracking-wide mt-2 text-3xl sm:text-4xl lg:text-5xl";
+
 /* ---------- Icone (solo WhatsApp, telefono, posizione) ---------- */
 
 function WhatsAppIcon({ className = "h-5 w-5" }) {
@@ -104,39 +108,45 @@ const REASONS = [
 export default function RegalaUnAbbonamentoPage() {
   return (
     <>
-      {/* 1. HERO */}
-      <section className="relative overflow-hidden bg-brand-black">
-        <Image
-          src="/palestra1.webp"
-          alt="Sala pesi Red Gym a Fonte Nuova"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-black/70" />
+      {/* 1. HERO — stessa struttura e tipografia della hero in app/page.js */}
+      <section className="relative bg-brand-black overflow-hidden">
+        <div className="relative h-[600px] sm:h-[620px] lg:h-[800px]">
+          <Image
+            src="/palestra1.webp"
+            alt="Sala pesi Red Gym a Fonte Nuova"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+          <div className="absolute inset-0 bg-black/70" />
+        </div>
 
-        <div className={`relative ${CONTAINER} flex min-h-[600px] lg:min-h-[760px] items-center py-16`}>
-          <div className="max-w-3xl">
-            <h1 className="font-heading uppercase tracking-wide text-white leading-tight text-2xl sm:text-4xl lg:text-5xl">
-              Non sai cosa regalare a Natale?
-            </h1>
-            <p className="display-title mt-4 text-white leading-none text-6xl sm:text-7xl lg:text-8xl">
-              Regala un abbonamento <span className="text-brand-red">Red Gym</span>
-            </p>
-            <p className="mt-6 text-white/85 text-base sm:text-lg">
-              Abbonamenti da 1, 3, 6 o 12 mesi: il regalo perfetto per chi ama allenarsi.
-            </p>
+        <div className="absolute inset-0 flex items-center">
+          <div className="mx-auto w-full max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
+            <div>
+              <h1 className="font-heading uppercase tracking-wide text-white mt-2 leading-tight text-3xl sm:text-5xl lg:text-6xl 2xl:text-7xl">
+                <span className="text-brand-red text-4xl sm:text-6xl lg:text-7xl">NON SAI COSA</span>
+                <br />
+                REGALARE
+                <br />
+                A NATALE?
+              </h1>
 
-            <div className="mt-8 flex flex-col sm:flex-row gap-3">
-              <TrackedLink href={WHATSAPP_URL} external event="whatsapp_click" location="hero" className="text-base">
-                <WhatsAppIcon />
-                Scrivici su WhatsApp
-              </TrackedLink>
-              <TrackedLink href={PHONE_URL} event="phone_click" location="hero" variant="white" className="text-base">
-                <PhoneIcon />
-                Chiama
-              </TrackedLink>
+              <p className="mt-4 text-white/85 max-w-2xl leading-relaxed text-sm sm:text-lg lg:text-xl">
+                Regala un abbonamento Red Gym da 1, 3, 6 o 12 mesi: il regalo perfetto per chi ama allenarsi.
+              </p>
+
+              <div className="mt-6 flex flex-col sm:flex-row gap-3">
+                <TrackedLink href={WHATSAPP_URL} external event="whatsapp_click" location="hero" className="text-base">
+                  <WhatsAppIcon />
+                  Scrivici su WhatsApp
+                </TrackedLink>
+                <TrackedLink href={PHONE_URL} event="phone_click" location="hero" variant="white" className="text-base">
+                  <PhoneIcon />
+                  Chiama
+                </TrackedLink>
+              </div>
             </div>
           </div>
         </div>
@@ -147,17 +157,17 @@ export default function RegalaUnAbbonamentoPage() {
           (cartaceo in reception, digitale via WhatsApp, ecc.) e aggiornare lo step 3. */}
       <section className={`bg-white ${SECTION}`}>
         <div className={CONTAINER}>
-          <p className="section-title text-brand-red">Come funziona</p>
-          <h2 className="display-title mt-2 text-5xl sm:text-6xl">Tre passi e il regalo è fatto</h2>
+          <p className={KICKER}>Come funziona</p>
+          <h2 className={SECTION_TITLE}>Tre passi e il regalo è fatto</h2>
 
           {/* La numerazione la dà già <ol>: il numero grande è solo decorativo */}
           <ol className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
             {STEPS.map((s) => (
               <li key={s.n}>
-                <span aria-hidden="true" className="font-display text-brand-red leading-none text-8xl">
+                <span aria-hidden="true" className="font-heading text-brand-red leading-none text-6xl sm:text-7xl">
                   {s.n}
                 </span>
-                <h3 className="font-heading uppercase tracking-wide text-xl sm:text-2xl mt-2">{s.title}</h3>
+                <h3 className="font-heading uppercase tracking-wide text-xl sm:text-2xl mt-3">{s.title}</h3>
                 <p className="mt-2 text-black/70 leading-relaxed">{s.text}</p>
               </li>
             ))}
@@ -168,8 +178,8 @@ export default function RegalaUnAbbonamentoPage() {
       {/* 3. LE DURATE */}
       <section className={`bg-brand-black text-white ${SECTION}`}>
         <div className={CONTAINER}>
-          <p className="section-title text-brand-red">Le durate</p>
-          <h2 className="display-title mt-2 text-5xl sm:text-6xl">Scegli quanto regalare</h2>
+          <p className={KICKER}>Le durate</p>
+          <h2 className={SECTION_TITLE}>Scegli quanto regalare</h2>
 
           <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {DURATIONS.map((d) => (
@@ -177,7 +187,7 @@ export default function RegalaUnAbbonamentoPage() {
                 key={d.label}
                 className="flex flex-col rounded-xl border border-brand-gray200 bg-white text-brand-black p-6 shadow-soft"
               >
-                <h3 className="display-title text-5xl">{d.label}</h3>
+                <h3 className="font-heading uppercase tracking-wide text-3xl sm:text-4xl">{d.label}</h3>
                 <p className="mt-2 flex-grow text-black/70">Scrivici per il prezzo</p>
                 <TrackedLink
                   href={WHATSAPP_URL}
@@ -198,8 +208,8 @@ export default function RegalaUnAbbonamentoPage() {
       {/* 4. PERCHÉ RED GYM */}
       <section className={`bg-white ${SECTION}`}>
         <div className={CONTAINER}>
-          <p className="section-title text-brand-red">Perché Red Gym</p>
-          <h2 className="display-title mt-2 text-5xl sm:text-6xl">Un regalo che fa bene</h2>
+          <p className={KICKER}>Perché Red Gym</p>
+          <h2 className={SECTION_TITLE}>Un regalo che fa bene</h2>
 
           <div className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
             {REASONS.map((r) => (
@@ -216,8 +226,8 @@ export default function RegalaUnAbbonamentoPage() {
       {/* 5. DOVE SIAMO */}
       <section className={`bg-brand-black text-white ${SECTION}`}>
         <div className={CONTAINER}>
-          <p className="section-title text-brand-red">Dove siamo</p>
-          <h2 className="display-title mt-2 text-5xl sm:text-6xl">Ti aspettiamo a Fonte Nuova</h2>
+          <p className={KICKER}>Dove siamo</p>
+          <h2 className={SECTION_TITLE}>Ti aspettiamo a Fonte Nuova</h2>
 
           <div className="mt-10 grid gap-10 lg:grid-cols-2">
             <div>
@@ -254,7 +264,7 @@ export default function RegalaUnAbbonamentoPage() {
       {/* 6. CTA FINALE */}
       <section className={`bg-brand-red ${SECTION}`}>
         <div className={`${CONTAINER} text-center`}>
-          <h2 className="display-title text-white text-5xl sm:text-6xl lg:text-7xl">
+          <h2 className="font-heading uppercase tracking-wide text-white text-3xl sm:text-4xl lg:text-5xl">
             Il regalo perfetto per chi ami è a Fonte Nuova
           </h2>
           <div className="mt-8 flex justify-center">
