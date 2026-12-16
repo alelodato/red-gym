@@ -72,8 +72,8 @@ function PinIcon({ className = "h-5 w-5" }) {
 
 const STEPS = [
   { n: "1", title: "Scrivici su WhatsApp", text: "Mandaci un messaggio: ti aiutiamo a scegliere." },
-  { n: "2", title: "Scegli la durata dell'abbonamento", text: "1, 3, 6 o 12 mesi: decidi tu quanto allenamento regalare." },
-  { n: "3", title: "Ti prepariamo il buono regalo", text: "Scelta la durata, prepariamo noi il buono regalo." },
+  { n: "2", title: "Scegli la durata dell'abbonamento", text: "1, 3, 6 o 12 mesi: decidi tu quale abbonamento regalare." },
+  { n: "3", title: "Ritira il tuo buono regalo", text: "Passa in palestra e ritira il buono, pronto da regalare." },
 ];
 
 // Durate presenti in app/pricing/page.js
@@ -151,8 +151,6 @@ export default function RegalaUnAbbonamentoPage() {
       </section>
 
       {/* 2. COME FUNZIONA */}
-      {/* TODO: modalità di consegna del buono regalo da confermare con il cliente
-          (cartaceo in reception, digitale via WhatsApp, ecc.) e aggiornare lo step 3. */}
       <section className={`bg-white ${SECTION}`}>
         <div className={CONTAINER}>
           <p className={KICKER}>Come funziona</p>
