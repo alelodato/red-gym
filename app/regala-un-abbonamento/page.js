@@ -125,8 +125,8 @@ export default function RegalaUnAbbonamentoPage() {
         <div className="absolute inset-0 flex items-center">
           <div className="mx-auto w-full max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
             <div className="text-center">
-              <h1 className="font-heading uppercase tracking-wide text-white mt-2 leading-tight text-3xl sm:text-5xl lg:text-6xl 2xl:text-7xl">
-                <span className="text-brand-red text-4xl sm:text-6xl lg:text-7xl">NON SAI COSA</span>{" "}
+              <h1 className="font-heading uppercase tracking-wide text-white mt-2 leading-tight text-4xl sm:text-6xl lg:text-7xl 2xl:text-8xl">
+                <span className="text-brand-red text-5xl sm:text-7xl lg:text-8xl">NON SAI COSA</span>{" "}
                 <br />
                 REGALARE A NATALE?
               </h1>
