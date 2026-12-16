@@ -108,7 +108,7 @@ const REASONS = [
 export default function RegalaUnAbbonamentoPage() {
   return (
     <>
-      {/* 1. HERO — stessa struttura e tipografia della hero in app/page.js */}
+      {/* 1. HERO — tipografia della hero in app/page.js, testo centrato come una locandina */}
       <section className="relative bg-brand-black overflow-hidden">
         <div className="relative h-[600px] sm:h-[620px] lg:h-[800px]">
           <Image
@@ -124,20 +124,18 @@ export default function RegalaUnAbbonamentoPage() {
 
         <div className="absolute inset-0 flex items-center">
           <div className="mx-auto w-full max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
-            <div>
+            <div className="text-center">
               <h1 className="font-heading uppercase tracking-wide text-white mt-2 leading-tight text-3xl sm:text-5xl lg:text-6xl 2xl:text-7xl">
-                <span className="text-brand-red text-4xl sm:text-6xl lg:text-7xl">NON SAI COSA</span>
+                <span className="text-brand-red text-4xl sm:text-6xl lg:text-7xl">NON SAI COSA</span>{" "}
                 <br />
-                REGALARE
-                <br />
-                A NATALE?
+                REGALARE A NATALE?
               </h1>
 
-              <p className="mt-4 text-white/85 max-w-2xl leading-relaxed text-sm sm:text-lg lg:text-xl">
+              <p className="mt-4 mx-auto text-white/85 max-w-2xl leading-relaxed text-sm sm:text-lg lg:text-xl">
                 Regala un abbonamento Red Gym da 1, 3, 6 o 12 mesi: il regalo perfetto per chi ama allenarsi.
               </p>
 
-              <div className="mt-6 flex flex-col sm:flex-row gap-3">
+              <div className="mt-6 flex flex-col sm:flex-row sm:justify-center gap-3">
                 <TrackedLink href={WHATSAPP_URL} external event="whatsapp_click" location="hero" className="text-base">
                   <WhatsAppIcon />
                   Scrivici su WhatsApp
