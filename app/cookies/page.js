@@ -60,6 +60,33 @@ export default function CookiePolicyPage() {
 
           <div>
             <h2 className="font-heading text-xl mb-2 text-brand-black">
+              Statistiche anonime di utilizzo (senza cookie)
+            </h2>
+            <p>
+              Sulla pagina dedicata alla campagna di Natale (<em>/regala-un-abbonamento</em>) usiamo
+              un sistema di statistiche anonime realizzato per questo sito, per capire in forma aggregata
+              come viene usata la pagina: ad esempio quanto viene scorsa, per quanti secondi resta aperta
+              e se si clicca su WhatsApp, sul telefono o su Google Maps.
+            </p>
+            <p className="mt-3">
+              Questo sistema <strong className="text-brand-black">non salva cookie né altri identificativi
+              sul tuo dispositivo</strong>: ogni apertura della pagina riceve un codice casuale che resta solo
+              nella memoria del browser e si perde quando la pagina viene chiusa o ricaricata. Indirizzo IP e
+              user agent non vengono salvati. Per questo è attivo anche se rifiuti i cookie. I dati sono
+              conservati al massimo 14 mesi su Supabase, in un data center nell&apos;Unione Europea.
+            </p>
+            <p className="mt-3">
+              Puoi escludere le visite fatte dal tuo browser dalla pagina{" "}
+              <Link href="/escludi-visite" className="underline text-brand-black hover:text-brand-red">
+                Escludi le mie visite
+              </Link>
+              : la scelta viene ricordata nella memoria locale del browser (voce <code>rg_notrack</code>)
+              solo se la attivi tu.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-heading text-xl mb-2 text-brand-black">
               Come gestire o disabilitare i cookie
             </h2>
             <p>

@@ -33,6 +33,8 @@ export default function TrackedLink({
     <a
       href={href}
       {...externalProps}
+      // letto da components/VisitTracker.js per sapere quale pulsante è stato cliccato
+      data-location={location || undefined}
       onClick={event ? () => track(event, location) : undefined}
       className={`${base} ${variants[variant]} ${className}`}
     >
