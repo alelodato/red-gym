@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export const metadata = {
   title: "Privacy & Cookie Policy | Red Gym",
   description:
@@ -57,6 +59,30 @@ export default function PrivacyPage() {
               Il sito può incorporare contenuti di terze parti come Google Maps.
               Questi servizi possono raccogliere dati tecnici di navigazione
               quando visualizzati.
+            </p>
+          </div>
+
+          <div>
+            <h2 className="font-heading text-xl mb-2 text-brand-black">
+              Statistiche anonime della pagina di Natale
+            </h2>
+            <p>
+              Sulla pagina <em>/regala-un-abbonamento</em> raccogliamo statistiche anonime e aggregate
+              sull&apos;utilizzo della pagina, senza cookie e senza identificativi salvati sul dispositivo.
+              I dati raccolti sono: la pagina visitata (senza parametri), la categoria di provenienza
+              (ad esempio Google Ads, ricerca o accesso diretto), il tipo di dispositivo, la percentuale di
+              pagina scorsa, i secondi di utilizzo attivo e i click sui pulsanti WhatsApp, telefono e
+              Google Maps. Indirizzo IP e user agent non vengono salvati; i dati sono conservati al massimo
+              14 mesi su Supabase, in un data center nell&apos;Unione Europea.
+            </p>
+            <p className="mt-3">
+              La base giuridica è il legittimo interesse del titolare a misurare l&apos;efficacia della
+              pagina e della campagna (art. 6, par. 1, lett. f del GDPR). Puoi opporti in qualsiasi momento
+              dalla pagina{" "}
+              <Link href="/escludi-visite" className="underline text-brand-black hover:text-brand-red">
+                Escludi le mie visite
+              </Link>
+              .
             </p>
           </div>
 

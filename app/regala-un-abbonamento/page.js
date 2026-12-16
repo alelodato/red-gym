@@ -6,6 +6,7 @@
 import Image from "next/image";
 import TrackedLink from "@/components/TrackedLink";
 import MobileStickyBar from "@/components/MobileStickyBar";
+import VisitTracker from "@/components/VisitTracker";
 import { SITE } from "@/lib/site";
 
 const PAGE_DESCRIPTION =
@@ -280,7 +281,7 @@ export default function RegalaUnAbbonamentoPage() {
                   <WhatsAppIcon />
                   Scrivici su WhatsApp
                 </TrackedLink>
-                <TrackedLink href={MAPS_URL} external variant="white" className="text-base">
+                <TrackedLink href={MAPS_URL} external location="dove_siamo" variant="white" className="text-base">
                   <PinIcon />
                   Apri in Google Maps
                 </TrackedLink>
@@ -301,6 +302,9 @@ export default function RegalaUnAbbonamentoPage() {
           </div>
         </div>
       </section>
+
+      {/* Statistiche anonime senza cookie (vedi lib/stats.js) */}
+      <VisitTracker />
 
       {/* 6. BARRA FISSA MOBILE */}
       <MobileStickyBar>
