@@ -6,7 +6,6 @@ import { resolveFilters, fetchEvents, buildDashboard } from "@/lib/stats-data";
 import { PERIODS, ENVS, CTA_NAMES } from "@/lib/stats";
 import LoginForm from "./LoginForm";
 import CopySummary from "./CopySummary";
-import { logout } from "./actions";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -57,13 +56,19 @@ function Shell({ children }) {
   );
 }
 
-function Login({ configProblem }) {
+const LOGIN_ERRORS = {
+  password: "Password non corretta.",
+  origine: "Richiesta non valida: ricarica la pagina e riprova.",
+  config: "Accesso non configurato: imposta STATS_PASSWORD e STATS_SECRET su Vercel.",
+};
+
+function Login({ message }) {
   return (
     <Shell>
       <div className={`${CARD} mx-auto mt-6 w-full max-w-sm p-6`}>
         <p className="section-title text-sm text-brand-red">Area riservata</p>
         <h1 className="font-heading uppercase tracking-wide mt-1 mb-5 text-3xl">Statistiche</h1>
-        <LoginForm configProblem={configProblem} />
+        <LoginForm message={message} />
       </div>
     </Shell>
   );
@@ -188,10 +193,14 @@ function pillClass(active, small) {
 }
 
 export default async function StatistichePage({ searchParams }) {
+  const params = await searchParams;
   const configProblem = authConfigProblem();
-  if (configProblem || !(await isAuthenticated())) return <Login configProblem={configProblem} />;
+  if (configProblem || !(await isAuthenticated())) {
+    const code = typeof params?.errore === "string" ? params.errore : "";
+    return <Login message={configProblem || LOGIN_ERRORS[code] || ""} />;
+  }
 
-  const filters = resolveFilters(await searchParams);
+  const filters = resolveFilters(params);
   const { rows, error, truncated } = await fetchEvents(filters);
   const d = error ? null : buildDashboard(rows, filters);
   const exportHref = `/statistiche/export?${new URLSearchParams({ periodo: filters.period, env: filters.env }).toString()}`;
@@ -206,7 +215,7 @@ export default async function StatistichePage({ searchParams }) {
             /regala-un-abbonamento · {ENV_NAMES[filters.env]} · dal {fmtDay(filters.from)} a oggi
           </p>
         </div>
-        <form action={logout}>
+        <form method="post" action="/statistiche/esci">
           <button type="submit" className="px-2 py-2 text-sm text-brand-red underline underline-offset-2">
             Esci
           </button>
