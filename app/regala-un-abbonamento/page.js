@@ -1,17 +1,31 @@
 // Landing per la campagna Google Ads di Natale 2026.
 // Pagina volutamente non collegata dal sito (Navbar, Footer, sitemap) e con noindex.
+// Contiene solo informazioni già presenti in altre pagine del sito: niente offerte,
+// omaggi o scadenze non confermate dal cliente.
 
 import Image from "next/image";
 import TrackedLink from "@/components/TrackedLink";
 import MobileStickyBar from "@/components/MobileStickyBar";
 import { SITE } from "@/lib/site";
 
+const PAGE_DESCRIPTION =
+  "Regala un abbonamento Red Gym da 1, 3, 6 o 12 mesi: il regalo perfetto per chi ama allenarsi. Sala pesi, boxe, kickboxing e arti marziali a Fonte Nuova (RM). Scrivici su WhatsApp.";
+
 export const metadata = {
   title: { absolute: "Regala un abbonamento Red Gym | Natale 2026" },
-  description:
-    "Quest'anno regala un abbonamento Red Gym da 1, 3, 6 o 12 mesi: sala pesi, boxe, kickboxing e arti marziali a Fonte Nuova (RM). Scrivici su WhatsApp, disponibile fino al 24 dicembre.",
+  description: PAGE_DESCRIPTION,
   alternates: { canonical: "/regala-un-abbonamento" },
   robots: { index: false, follow: false },
+  openGraph: {
+    title: "Regala un abbonamento Red Gym",
+    description: PAGE_DESCRIPTION,
+    url: "https://www.redgym.it/regala-un-abbonamento",
+    siteName: "Red Gym",
+    // Stessa og:image del layout del sito
+    images: [{ url: "/og-image2.jpg", width: 1200, height: 630, alt: "Red Gym" }],
+    locale: "it_IT",
+    type: "website",
+  },
 };
 
 const WHATSAPP_URL =
@@ -53,23 +67,24 @@ function PinIcon({ className = "h-5 w-5" }) {
 /* ---------- Dati ---------- */
 
 const STEPS = [
-  { n: "1", title: "Scrivici su WhatsApp", text: "Mandaci un messaggio: ti rispondiamo e ti aiutiamo a scegliere." },
+  { n: "1", title: "Scrivici su WhatsApp", text: "Mandaci un messaggio: ti aiutiamo a scegliere." },
   { n: "2", title: "Scegli la durata dell'abbonamento", text: "1, 3, 6 o 12 mesi: decidi tu quanto allenamento regalare." },
-  { n: "3", title: "Ti prepariamo il buono regalo", text: "Pensiamo noi al buono, pronto da mettere sotto l'albero." },
+  { n: "3", title: "Ti prepariamo il buono regalo", text: "Scelta la durata, prepariamo noi il buono regalo." },
 ];
 
+// Durate presenti in app/pricing/page.js
 const DURATIONS = [
   { label: "1 mese", location: "durata_1_mese" },
   { label: "3 mesi", location: "durata_3_mesi" },
   { label: "6 mesi", location: "durata_6_mesi" },
-  { label: "12 mesi", location: "durata_12_mesi", badge: "Iscrizione inclusa + borsone in omaggio" },
+  { label: "12 mesi", location: "durata_12_mesi" },
 ];
 
-// Testi ricavati dai contenuti già presenti nel sito (home e pagina Chi siamo)
+// Testi ricavati dai contenuti già presenti nel sito (app/page.js e app/about/page.js)
 const REASONS = [
   {
     kicker: "La palestra",
-    title: "Sala attrezzi moderna",
+    title: "Sale fitness moderne",
     text: "Spazi ampi attrezzati con macchinari professionali: in sala pesi un'ampia gamma di macchine Panatta, più sala Olicrom e sala funzionale.",
   },
   {
@@ -93,7 +108,7 @@ export default function RegalaUnAbbonamentoPage() {
       <section className="relative overflow-hidden bg-brand-black">
         <Image
           src="/palestra1.webp"
-          alt="La sala di Red Gym a Fonte Nuova"
+          alt="Sala pesi Red Gym a Fonte Nuova"
           fill
           priority
           sizes="100vw"
@@ -110,7 +125,7 @@ export default function RegalaUnAbbonamentoPage() {
               Regala un abbonamento <span className="text-brand-red">Red Gym</span>
             </p>
             <p className="mt-6 text-white/85 text-base sm:text-lg">
-              Abbonamenti da 1, 3, 6 o 12 mesi · Disponibili fino al 24 dicembre
+              Abbonamenti da 1, 3, 6 o 12 mesi: il regalo perfetto per chi ama allenarsi.
             </p>
 
             <div className="mt-8 flex flex-col sm:flex-row gap-3">
@@ -135,10 +150,13 @@ export default function RegalaUnAbbonamentoPage() {
           <p className="section-title text-brand-red">Come funziona</p>
           <h2 className="display-title mt-2 text-5xl sm:text-6xl">Tre passi e il regalo è fatto</h2>
 
+          {/* La numerazione la dà già <ol>: il numero grande è solo decorativo */}
           <ol className="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-8">
             {STEPS.map((s) => (
               <li key={s.n}>
-                <span className="font-display text-brand-red leading-none text-8xl">{s.n}</span>
+                <span aria-hidden="true" className="font-display text-brand-red leading-none text-8xl">
+                  {s.n}
+                </span>
                 <h3 className="font-heading uppercase tracking-wide text-xl sm:text-2xl mt-2">{s.title}</h3>
                 <p className="mt-2 text-black/70 leading-relaxed">{s.text}</p>
               </li>
@@ -157,18 +175,9 @@ export default function RegalaUnAbbonamentoPage() {
             {DURATIONS.map((d) => (
               <div
                 key={d.label}
-                className={
-                  d.badge
-                    ? "flex flex-col rounded-xl border-2 border-brand-red bg-white text-brand-black p-6 shadow-soft"
-                    : "flex flex-col rounded-xl border border-brand-gray200 bg-white text-brand-black p-6 shadow-soft"
-                }
+                className="flex flex-col rounded-xl border border-brand-gray200 bg-white text-brand-black p-6 shadow-soft"
               >
-                {d.badge ? (
-                  <p className="self-start rounded-md bg-brand-red px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
-                    {d.badge}
-                  </p>
-                ) : null}
-                <h3 className={d.badge ? "display-title mt-4 text-5xl" : "display-title text-5xl"}>{d.label}</h3>
+                <h3 className="display-title text-5xl">{d.label}</h3>
                 <p className="mt-2 flex-grow text-black/70">Scrivici per il prezzo</p>
                 <TrackedLink
                   href={WHATSAPP_URL}
@@ -232,7 +241,7 @@ export default function RegalaUnAbbonamentoPage() {
               <ul className="mt-4 space-y-3 max-w-sm">
                 {SITE.hours.map((h) => (
                   <li key={h.label} className="flex justify-between gap-6 border-b border-white/15 pb-3">
-                    <span className="text-white/70">{h.label}</span>
+                    <span className="text-white/70">{h.label}</span>{" "}
                     <span className="font-semibold">{h.value}</span>
                   </li>
                 ))}
