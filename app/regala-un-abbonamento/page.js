@@ -112,8 +112,8 @@ export default function RegalaUnAbbonamentoPage() {
       <section className="relative bg-brand-black overflow-hidden">
         <div className="relative h-[600px] sm:h-[620px] lg:h-[800px]">
           <Image
-            src="/palestra1.webp"
-            alt="Sala pesi Red Gym a Fonte Nuova"
+            src="/palestra7.webp"
+            alt="Sala attrezzi Red Gym a Fonte Nuova"
             fill
             priority
             sizes="100vw"
@@ -173,9 +173,18 @@ export default function RegalaUnAbbonamentoPage() {
         </div>
       </section>
 
-      {/* 3. LE DURATE */}
-      <section className={`bg-brand-black text-white ${SECTION}`}>
-        <div className={CONTAINER}>
+      {/* 3. LE DURATE — sfondo: foto della sezione "Perchè scegliere Red Gym" della home */}
+      <section className={`relative overflow-hidden bg-brand-black text-white ${SECTION}`}>
+        <Image
+          src="/palestra4.webp"
+          alt="Sala pesi Red Gym a Fonte Nuova"
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-black/75" />
+
+        <div className={`relative ${CONTAINER}`}>
           <p className={KICKER}>Le durate</p>
           <h2 className={SECTION_TITLE}>Scegli quanto regalare</h2>
 
@@ -221,11 +230,20 @@ export default function RegalaUnAbbonamentoPage() {
         </div>
       </section>
 
-      {/* 5. DOVE SIAMO */}
-      <section className={`bg-brand-black text-white ${SECTION}`}>
-        <div className={CONTAINER}>
+      {/* 5. DOVE SIAMO + CTA FINALE — sfondo: foto della hero della home */}
+      <section className={`relative overflow-hidden bg-brand-black text-white ${SECTION}`}>
+        <Image
+          src="/hero1.webp"
+          alt="Reception Red Gym a Fonte Nuova"
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-black/75" />
+
+        <div className={`relative ${CONTAINER}`}>
           <p className={KICKER}>Dove siamo</p>
-          <h2 className={SECTION_TITLE}>Ti aspettiamo a Fonte Nuova</h2>
+          <h2 className={SECTION_TITLE}>Il regalo perfetto per chi ami è a Fonte Nuova</h2>
 
           <div className="mt-10 grid gap-10 lg:grid-cols-2">
             <div>
@@ -236,8 +254,18 @@ export default function RegalaUnAbbonamentoPage() {
               <p className="mt-3 text-white/70 leading-relaxed">
                 All&apos;interno del complesso del Centro Commerciale La Fonte, con ampio parcheggio.
               </p>
-              <div className="mt-8">
-                <TrackedLink href={MAPS_URL} external variant="white">
+              <div className="mt-8 flex flex-col sm:flex-row gap-3">
+                <TrackedLink
+                  href={WHATSAPP_URL}
+                  external
+                  event="whatsapp_click"
+                  location="cta_finale"
+                  className="text-base"
+                >
+                  <WhatsAppIcon />
+                  Scrivici su WhatsApp
+                </TrackedLink>
+                <TrackedLink href={MAPS_URL} external variant="white" className="text-base">
                   <PinIcon />
                   Apri in Google Maps
                 </TrackedLink>
@@ -259,29 +287,7 @@ export default function RegalaUnAbbonamentoPage() {
         </div>
       </section>
 
-      {/* 6. CTA FINALE */}
-      <section className={`bg-brand-red ${SECTION}`}>
-        <div className={`${CONTAINER} text-center`}>
-          <h2 className="font-heading uppercase tracking-wide text-white text-3xl sm:text-4xl lg:text-5xl">
-            Il regalo perfetto per chi ami è a Fonte Nuova
-          </h2>
-          <div className="mt-8 flex justify-center">
-            <TrackedLink
-              href={WHATSAPP_URL}
-              external
-              event="whatsapp_click"
-              location="cta_finale"
-              variant="white"
-              className="text-base"
-            >
-              <WhatsAppIcon />
-              Scrivici su WhatsApp
-            </TrackedLink>
-          </div>
-        </div>
-      </section>
-
-      {/* 7. BARRA FISSA MOBILE */}
+      {/* 6. BARRA FISSA MOBILE */}
       <MobileStickyBar>
         <TrackedLink
           href={WHATSAPP_URL}
