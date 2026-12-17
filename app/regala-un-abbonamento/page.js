@@ -251,7 +251,7 @@ export default function RegalaUnAbbonamentoPage() {
             {DURATIONS.map((d) => (
               <div
                 key={d.label}
-                className="flex flex-col rounded-xl border border-brand-gray200 bg-white text-brand-black p-6 shadow-soft"
+                className="flex flex-col rounded-xl border border-brand-gray200 bg-white text-brand-black p-6 xl:p-5 shadow-soft"
               >
                 <h3 className="font-heading uppercase tracking-wide text-3xl sm:text-4xl">{d.label}</h3>
                 <div className="mt-3 flex-grow">
@@ -270,10 +270,10 @@ export default function RegalaUnAbbonamentoPage() {
                   external
                   event="whatsapp_click"
                   location={d.location}
-                  className="mt-6 w-full px-3 whitespace-nowrap"
+                  className="mt-6 w-full px-3 xl:px-2 whitespace-nowrap"
                 >
-                  <WhatsAppIcon />
-                  Chiedi su WhatsApp
+                  <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                  Scrivici su WhatsApp
                 </TrackedLink>
               </div>
             ))}
