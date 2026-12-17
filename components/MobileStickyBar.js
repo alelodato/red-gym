@@ -34,7 +34,7 @@ export default function MobileStickyBar({ children }) {
   }, []);
 
   return (
-    <div ref={barRef} className="fixed inset-x-0 bottom-0 z-40 lg:hidden bg-white border-t border-brand-gray200 px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
+    <div ref={barRef} className="fixed inset-x-0 bottom-0 z-50 lg:hidden bg-white border-t border-brand-gray200 px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))]">
       {children}
     </div>
   );
