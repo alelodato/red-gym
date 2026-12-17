@@ -1,7 +1,7 @@
 // Landing per la campagna Google Ads di Natale 2026.
 // Pagina volutamente non collegata dal sito (Navbar, Footer, sitemap) e con noindex.
-// Contiene solo informazioni già presenti in altre pagine del sito: niente offerte,
-// omaggi o scadenze non confermate dal cliente.
+// Contiene solo informazioni già presenti in altre pagine del sito (prezzi, omaggi e
+// condizioni come in app/pricing/page.js): niente offerte o scadenze inventate.
 
 import Image from "next/image";
 import TrackedLink from "@/components/TrackedLink";
@@ -69,6 +69,14 @@ function PinIcon({ className = "h-5 w-5" }) {
   );
 }
 
+function CheckIcon({ className = "h-4 w-4" }) {
+  return (
+    <svg className={className} fill="none" stroke="currentColor" strokeWidth="3" viewBox="0 0 24 24" aria-hidden="true">
+      <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+  );
+}
+
 /* ---------- Dati ---------- */
 
 const STEPS = [
@@ -77,12 +85,32 @@ const STEPS = [
   { n: "3", title: "Ritira il tuo buono regalo", text: "Passa in palestra e ritira il buono, pronto da regalare." },
 ];
 
-// Durate presenti in app/pricing/page.js
+// Iscrizione annuale: app/pricing/page.js ("+ iscr. annuale 20€", "+ iscr. inclusa" nei 12 mesi)
+const ENROLLMENT_FEE = "20 €";
+
+// Vantaggi concreti già presenti nel sito. I corsi extra (Judo, Grappling, Karate,
+// Boxe) su /pricing sono a pagamento a parte: non vanno presentati come inclusi.
+const WEEKDAY_HOURS = SITE.hours[0]; // Lun – Ven, lib/site.js
+const PERKS = [
+  "Sala pesi con macchine Panatta", // app/about/page.js, sezione Sala pesi
+  "Istruttori qualificati", // app/page.js, "Istruttori Qualificati e Appassionati"
+  `Aperti ${WEEKDAY_HOURS.label.toLowerCase()} ${WEEKDAY_HOURS.value}`, // lib/site.js
+  "6 e 12 mesi: pagamento anche in 2 rate", // app/pricing/page.js, paymentNote
+];
+
+// Vantaggi del 12 mesi: app/pricing/page.js ("+ iscr. inclusa" e paymentNote del 12 mesi)
+const TWELVE_MONTHS_PERKS = {
+  title: "Iscrizione inclusa + borsone in omaggio",
+  condition: "Borsone in omaggio pagando in unica soluzione oppure in 2 rate (1ª all'acquisto, 2ª entro 30 gg).",
+};
+
+// Durate e prezzo di partenza: app/pricing/page.js (GYM_PLANS), il prezzo più basso
+// di ogni durata, cioè "1 fascia oraria (20/23)".
 const DURATIONS = [
-  { label: "1 mese", location: "durata_1_mese" },
-  { label: "3 mesi", location: "durata_3_mesi" },
-  { label: "6 mesi", location: "durata_6_mesi" },
-  { label: "12 mesi", location: "durata_12_mesi" },
+  { label: "1 mese", priceFrom: "55 €", location: "durata_1_mese" },
+  { label: "3 mesi", priceFrom: "155 €", location: "durata_3_mesi" },
+  { label: "6 mesi", priceFrom: "280 €", location: "durata_6_mesi" },
+  { label: "12 mesi", priceFrom: "470 €", location: "durata_12_mesi", perks: TWELVE_MONTHS_PERKS },
 ];
 
 // Testi ricavati dai contenuti già presenti nel sito (app/page.js e app/about/page.js)
@@ -115,22 +143,22 @@ const REASONS = [
 export default function RegalaUnAbbonamentoPage() {
   return (
     <>
-      {/* 1. HERO — tipografia della hero in app/page.js, testo centrato come una locandina */}
-      <section className="relative bg-brand-black overflow-hidden">
-        <div className="relative h-[600px] sm:h-[620px] lg:h-[800px]">
-          <Image
-            src="/palestra7.webp"
-            alt="Sala attrezzi Red Gym a Fonte Nuova"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div className="absolute inset-0 bg-black/70" />
-        </div>
+      {/* 1. HERO — tipografia della hero in app/page.js, testo centrato come una locandina.
+          Mobile: testo e pulsanti nella prima schermata, buono regalo sotto i pulsanti.
+          Da lg: buono regalo a destra del testo. */}
+      <section className="relative overflow-hidden bg-brand-black">
+        <Image
+          src="/palestra7.webp"
+          alt="Sala attrezzi Red Gym a Fonte Nuova"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div className="absolute inset-0 bg-black/70" />
 
-        <div className="absolute inset-0 flex items-center">
-          <div className="mx-auto w-full max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex w-full max-w-7xl 2xl:max-w-[1440px] items-center px-4 py-8 sm:px-6 sm:py-16 lg:min-h-[800px] lg:px-8 lg:py-16">
+          <div className="grid w-full items-center gap-8 lg:grid-cols-[3fr_2fr] lg:gap-12">
             <div className="text-center">
               <h1 className="font-heading uppercase tracking-wide text-white mt-2 leading-tight text-4xl sm:text-6xl lg:text-7xl 2xl:text-8xl">
                 <span className="text-brand-red text-5xl sm:text-7xl lg:text-8xl">NON SAI COSA</span>{" "}
@@ -138,11 +166,11 @@ export default function RegalaUnAbbonamentoPage() {
                 REGALARE A NATALE?
               </h1>
 
-              <p className="mt-4 mx-auto text-white/85 max-w-2xl leading-relaxed text-sm sm:text-lg lg:text-xl">
+              <p className="mt-3 mx-auto text-white/85 max-w-2xl leading-relaxed text-sm sm:mt-4 sm:text-lg lg:text-xl">
                 Regala un abbonamento Red Gym da 1, 3, 6 o 12 mesi: il regalo perfetto per chi ama allenarsi.
               </p>
 
-              <div className="mt-6 flex flex-col sm:flex-row sm:justify-center gap-3">
+              <div className="mt-5 flex flex-col sm:mt-6 sm:flex-row sm:justify-center gap-3">
                 <TrackedLink href={WHATSAPP_URL} external event="whatsapp_click" location="hero" className="text-base">
                   <WhatsAppIcon />
                   Scrivici su WhatsApp
@@ -152,6 +180,17 @@ export default function RegalaUnAbbonamentoPage() {
                   Chiama
                 </TrackedLink>
               </div>
+            </div>
+
+            <div className="mx-auto w-full max-w-sm sm:max-w-md lg:max-w-none">
+              <Image
+                src="/buono-regalo.png"
+                alt="Buono regalo Red Gym"
+                width={1200}
+                height={600}
+                sizes="(min-width: 1024px) 40vw, (min-width: 640px) 448px, 384px"
+                className="h-auto w-full drop-shadow-2xl"
+              />
             </div>
           </div>
         </div>
@@ -193,6 +232,21 @@ export default function RegalaUnAbbonamentoPage() {
           <p className={KICKER}>Le durate</p>
           <h2 className={SECTION_TITLE}>Scegli quanto regalare</h2>
 
+          {/* Prezzo e cosa è incluso: dati da app/pricing/page.js, app/about/page.js, app/page.js, lib/site.js */}
+          <div className="mt-5 max-w-3xl font-body">
+            <p className="text-base sm:text-lg leading-relaxed text-white">
+              Prezzi in base alla fascia oraria scelta. Iscrizione annuale {ENROLLMENT_FEE} (inclusa nei 12 mesi).
+            </p>
+            <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/85">
+              {PERKS.map((perk) => (
+                <li key={perk} className="flex items-center gap-1.5">
+                  <CheckIcon className="h-4 w-4 shrink-0 text-brand-red" />
+                  {perk}
+                </li>
+              ))}
+            </ul>
+          </div>
+
           <div className="mt-10 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
             {DURATIONS.map((d) => (
               <div
@@ -200,7 +254,17 @@ export default function RegalaUnAbbonamentoPage() {
                 className="flex flex-col rounded-xl border border-brand-gray200 bg-white text-brand-black p-6 shadow-soft"
               >
                 <h3 className="font-heading uppercase tracking-wide text-3xl sm:text-4xl">{d.label}</h3>
-                <p className="mt-2 flex-grow text-black/70">Scrivici per il prezzo</p>
+                <div className="mt-3 flex-grow">
+                  <p className="font-body text-sm text-black/60">a partire da</p>
+                  <p className="font-heading tracking-wide text-brand-red leading-none text-5xl">{d.priceFrom}</p>
+                  {/* Solo la card 12 mesi ha d.perks: l'etichetta sta dentro la card */}
+                  {d.perks && (
+                    <div className="mt-4 rounded-md border border-brand-red/30 bg-brand-red/10 px-3 py-2 font-body">
+                      <p className="text-sm font-semibold text-brand-red">{d.perks.title}</p>
+                      <p className="mt-0.5 text-xs leading-snug text-black/70">{d.perks.condition}</p>
+                    </div>
+                  )}
+                </div>
                 <TrackedLink
                   href={WHATSAPP_URL}
                   external
@@ -306,13 +370,14 @@ export default function RegalaUnAbbonamentoPage() {
       {/* Statistiche anonime senza cookie (vedi lib/stats.js) */}
       <VisitTracker />
 
-      {/* 6. BARRA FISSA MOBILE */}
+      {/* 6. BARRA FISSA MOBILE (lg:hidden, z-50, safe area iOS e spazio in fondo
+          al body gestiti da components/MobileStickyBar.js) */}
       <MobileStickyBar>
         <TrackedLink
           href={WHATSAPP_URL}
           external
           event="whatsapp_click"
-          location="barra_mobile"
+          location="sticky"
           className="w-full py-4 text-base"
         >
           <WhatsAppIcon />
