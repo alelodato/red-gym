@@ -85,8 +85,7 @@ const STEPS = [
   { n: "3", title: "Ritira il tuo buono regalo", text: "Passa in palestra e ritira il buono, pronto da regalare." },
 ];
 
-// Prezzo minimo e iscrizione: app/pricing/page.js (GYM_PLANS)
-const PRICE_FROM = "55 €";
+// Iscrizione annuale: app/pricing/page.js ("+ iscr. annuale 20€", "+ iscr. inclusa" nei 12 mesi)
 const ENROLLMENT_FEE = "20 €";
 
 // Vantaggi concreti già presenti nel sito. I corsi extra (Judo, Grappling, Karate,
@@ -105,12 +104,13 @@ const TWELVE_MONTHS_PERKS = {
   condition: "Borsone in omaggio pagando in unica soluzione oppure in 2 rate (1ª all'acquisto, 2ª entro 30 gg).",
 };
 
-// Durate presenti in app/pricing/page.js
+// Durate e prezzo di partenza: app/pricing/page.js (GYM_PLANS), il prezzo più basso
+// di ogni durata, cioè "1 fascia oraria (20/23)".
 const DURATIONS = [
-  { label: "1 mese", location: "durata_1_mese" },
-  { label: "3 mesi", location: "durata_3_mesi" },
-  { label: "6 mesi", location: "durata_6_mesi" },
-  { label: "12 mesi", location: "durata_12_mesi", perks: TWELVE_MONTHS_PERKS },
+  { label: "1 mese", priceFrom: "55 €", location: "durata_1_mese" },
+  { label: "3 mesi", priceFrom: "155 €", location: "durata_3_mesi" },
+  { label: "6 mesi", priceFrom: "280 €", location: "durata_6_mesi" },
+  { label: "12 mesi", priceFrom: "470 €", location: "durata_12_mesi", perks: TWELVE_MONTHS_PERKS },
 ];
 
 // Testi ricavati dai contenuti già presenti nel sito (app/page.js e app/about/page.js)
@@ -235,8 +235,7 @@ export default function RegalaUnAbbonamentoPage() {
           {/* Prezzo e cosa è incluso: dati da app/pricing/page.js, app/about/page.js, app/page.js, lib/site.js */}
           <div className="mt-5 max-w-3xl font-body">
             <p className="text-base sm:text-lg leading-relaxed text-white">
-              Da <strong className="font-semibold">{PRICE_FROM} al mese</strong> in base alla fascia oraria (+ iscrizione
-              annuale {ENROLLMENT_FEE}, inclusa nei 12 mesi).
+              Prezzi in base alla fascia oraria scelta. Iscrizione annuale {ENROLLMENT_FEE} (inclusa nei 12 mesi).
             </p>
             <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/85">
               {PERKS.map((perk) => (
@@ -255,14 +254,17 @@ export default function RegalaUnAbbonamentoPage() {
                 className="flex flex-col rounded-xl border border-brand-gray200 bg-white text-brand-black p-6 shadow-soft"
               >
                 <h3 className="font-heading uppercase tracking-wide text-3xl sm:text-4xl">{d.label}</h3>
-                {/* Solo la card 12 mesi ha d.perks: l'etichetta sta dentro la card */}
-                {d.perks && (
-                  <div className="mt-3 rounded-md border border-brand-red/30 bg-brand-red/10 px-3 py-2 font-body">
-                    <p className="text-sm font-semibold text-brand-red">{d.perks.title}</p>
-                    <p className="mt-0.5 text-xs leading-snug text-black/70">{d.perks.condition}</p>
-                  </div>
-                )}
-                <p className="mt-2 flex-grow text-black/70">Scrivici per il prezzo</p>
+                <div className="mt-3 flex-grow">
+                  <p className="font-body text-sm text-black/60">a partire da</p>
+                  <p className="font-heading tracking-wide text-brand-red leading-none text-5xl">{d.priceFrom}</p>
+                  {/* Solo la card 12 mesi ha d.perks: l'etichetta sta dentro la card */}
+                  {d.perks && (
+                    <div className="mt-4 rounded-md border border-brand-red/30 bg-brand-red/10 px-3 py-2 font-body">
+                      <p className="text-sm font-semibold text-brand-red">{d.perks.title}</p>
+                      <p className="mt-0.5 text-xs leading-snug text-black/70">{d.perks.condition}</p>
+                    </div>
+                  )}
+                </div>
                 <TrackedLink
                   href={WHATSAPP_URL}
                   external
