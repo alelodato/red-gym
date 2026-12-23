@@ -470,7 +470,9 @@ function DiagonalPromoOver65({
         <img
           src={toPublicSrc(image)}
           alt={title}
-          className="h-full w-full object-cover object-center"
+          // Ancorata al viso della donna (in alto a destra nella foto), così resta visibile
+          // sia sugli schermi larghi (taglio sopra/sotto) sia su mobile (taglio ai lati).
+          className="h-full w-full object-cover object-[72%_15%]"
         />
         <div className="absolute inset-0 bg-black/50" />
       </div>

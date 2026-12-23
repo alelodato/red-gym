@@ -151,6 +151,19 @@ export default function Footer() {
             </Link>
           </div>
         </div>
+
+        {/* CREDITI */}
+        <p className="pb-6 text-center text-xs text-black/60">
+          Sito web realizzato da{" "}
+          <a
+            href="https://www.futureframes.it/"
+            target="_blank"
+            rel="noopener"
+            className="font-semibold text-violet-300 hover:underline underline-offset-2"
+          >
+            Future Frames
+          </a>
+        </p>
       </Container>
     </footer>
   );
