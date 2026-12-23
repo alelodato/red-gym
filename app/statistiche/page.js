@@ -18,6 +18,7 @@ export const metadata = {
 const SOURCE_NAMES = {
   google_ads: "Google Ads",
   google_organic: "Google organico",
+  meta: "Meta",
   direct: "Diretto / interno",
   social: "Social",
   other: "Altri siti",
