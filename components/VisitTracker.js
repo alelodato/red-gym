@@ -4,12 +4,21 @@
 // Eventi: pageview, scroll (25/50/75/100), engaged (secondi attivi), cta_click.
 // Non dipende dal consenso cookie perché non scrive né legge nulla sul dispositivo,
 // tranne il flag di esclusione 'rg_notrack'.
+//
+// Pensato anche per i browser in-app di Facebook e Instagram, dove gli eventi di
+// chiusura pagina spesso non partono e document.hasFocus() può restare falso:
+// - il tempo attivo si misura solo con document.visibilityState ed è inviato con un
+//   heartbeat ogni 5 secondi mentre la pagina è visibile;
+// - lo scroll è inviato appena si raggiunge un traguardo (e ricontrollato a ogni
+//   heartbeat, nel caso un evento scroll vada perso);
+// - all'uscita (pagehide e visibilitychange → hidden) si inviano gli ultimi dati con
+//   navigator.sendBeacon, con fetch keepalive come riserva.
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { SCROLL_STEPS, CTA_LABELS } from "@/lib/stats";
+import { SCROLL_STEPS, CTA_LABELS, MAX_ENGAGED_SECONDS } from "@/lib/stats";
 import { initVisit, setVisitPath, trackingActive, hit } from "@/lib/visit-client";
 
-const ENGAGED_MILESTONES = [15, 30, 60];
+const HEARTBEAT_MS = 5000;
 
 // Tipo di link: WhatsApp, telefono o Google Maps.
 function ctaType(href) {
@@ -29,6 +38,19 @@ function ctaLocation(link) {
   return "";
 }
 
+// Percentuale di pagina vista, robusta alle differenze tra browser e WebView.
+function scrollPercent() {
+  const doc = document.scrollingElement || document.documentElement;
+  const body = document.body;
+  const top = Math.max(window.scrollY || 0, window.pageYOffset || 0, doc.scrollTop || 0, body ? body.scrollTop || 0 : 0);
+  const view = (window.visualViewport && window.visualViewport.height) || window.innerHeight || doc.clientHeight || 0;
+  const total = Math.max(doc.scrollHeight || 0, body ? body.scrollHeight || 0 : 0);
+  if (total <= 0) return 0;
+  return ((top + view) / total) * 100;
+}
+
+const isVisible = () => document.visibilityState === "visible";
+
 export default function VisitTracker() {
   const pathname = usePathname();
 
@@ -41,48 +63,77 @@ export default function VisitTracker() {
 
       hit("pageview");
 
-      // --- scroll: ogni soglia una sola volta per pagina
-      let ticking = false;
+      // --- scroll: ogni traguardo una sola volta per visita, inviato subito
       const reached = new Set();
+      const checkScroll = (exit = false) => {
+        try {
+          const pct = scrollPercent();
+          for (const step of SCROLL_STEPS) {
+            const target = step === 100 ? 98 : step;
+            if (pct >= target && !reached.has(step)) {
+              reached.add(step);
+              hit("scroll", "", step, { exit });
+            }
+          }
+        } catch {}
+      };
+      let ticking = false;
       const onScroll = () => {
         if (ticking) return;
         ticking = true;
         window.requestAnimationFrame(() => {
           ticking = false;
-          try {
-            const doc = document.documentElement;
-            const max = Math.max(doc.scrollHeight, document.body.scrollHeight);
-            const seen = window.scrollY + window.innerHeight;
-            const pct = max > 0 ? (seen / max) * 100 : 100;
-            for (const step of SCROLL_STEPS) {
-              const target = step === 100 ? 98 : step;
-              if (pct >= target && !reached.has(step)) {
-                reached.add(step);
-                hit("scroll", "", step);
-              }
-            }
-          } catch {}
+          checkScroll();
         });
       };
 
-      // --- engaged: secondi con pagina visibile e in primo piano
-      let seconds = 0;
+      // --- tempo attivo: millisecondi con pagina visibile, misurati con l'orologio
+      // (non con il numero di tick del timer, che i browser rallentano in background)
+      let activeMs = 0;
+      let visibleSince = isVisible() ? Date.now() : null;
       let lastSent = 0;
-      const isActive = () =>
-        document.visibilityState === "visible" && (typeof document.hasFocus !== "function" || document.hasFocus());
-      const sendEngaged = () => {
-        if (seconds > lastSent) {
+      const activeSeconds = () => {
+        const running = visibleSince === null ? 0 : Date.now() - visibleSince;
+        return Math.min(Math.floor((activeMs + running) / 1000), MAX_ENGAGED_SECONDS);
+      };
+      const sendEngaged = (exit = false) => {
+        const seconds = activeSeconds();
+        if (seconds >= 1 && seconds > lastSent) {
           lastSent = seconds;
-          hit("engaged", "", Math.min(seconds, 86400));
+          hit("engaged", "", seconds, { exit });
         }
       };
-      const timer = window.setInterval(() => {
-        if (!isActive()) return;
-        seconds += 1;
-        if (ENGAGED_MILESTONES.includes(seconds)) sendEngaged();
-      }, 1000);
+
+      // heartbeat: ogni 5 secondi, solo se la pagina è visibile
+      const heartbeat = window.setInterval(() => {
+        if (!isVisible()) return;
+        sendEngaged();
+        checkScroll();
+      }, HEARTBEAT_MS);
+
+      // uscita o pagina nascosta: ultimi dati con sendBeacon (fetch keepalive di riserva).
+      // pagehide e visibilitychange possono scattare entrambi: il secondo non invia
+      // nulla di nuovo (seconds > lastSent e traguardi già raggiunti).
+      const flush = () => {
+        try {
+          if (visibleSince !== null) {
+            activeMs += Date.now() - visibleSince;
+            visibleSince = null;
+          }
+          checkScroll(true);
+          sendEngaged(true);
+        } catch {}
+      };
       const onVisibility = () => {
-        if (document.visibilityState === "hidden") sendEngaged();
+        if (document.visibilityState === "hidden") {
+          flush();
+        } else if (visibleSince === null) {
+          visibleSince = Date.now();
+        }
+      };
+      const onPageShow = () => {
+        // ritorno dalla cache avanti/indietro: riprende il conteggio
+        if (isVisible() && visibleSince === null) visibleSince = Date.now();
       };
 
       // --- click su WhatsApp, telefono e Google Maps
@@ -98,21 +149,21 @@ export default function VisitTracker() {
       };
 
       window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll, { passive: true });
       document.addEventListener("visibilitychange", onVisibility);
-      // pagehide e visibilitychange sono i più affidabili sui telefoni; beforeunload
-      // copre le navigazioni in cui il browser scarta i beacon inviati più tardi.
-      // Il primo che scatta invia, gli altri non mandano nulla (seconds > lastSent).
-      window.addEventListener("pagehide", sendEngaged);
-      window.addEventListener("beforeunload", sendEngaged);
+      window.addEventListener("pagehide", flush);
+      window.addEventListener("pageshow", onPageShow);
       document.addEventListener("click", onClick, true);
+      checkScroll(); // pagina corta o già scrollata al caricamento
 
       cleanup = () => {
-        sendEngaged();
-        window.clearInterval(timer);
+        flush();
+        window.clearInterval(heartbeat);
         window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("resize", onScroll);
         document.removeEventListener("visibilitychange", onVisibility);
-        window.removeEventListener("pagehide", sendEngaged);
-        window.removeEventListener("beforeunload", sendEngaged);
+        window.removeEventListener("pagehide", flush);
+        window.removeEventListener("pageshow", onPageShow);
         document.removeEventListener("click", onClick, true);
       };
     } catch {

@@ -11,7 +11,7 @@
 -- - visit_id è un UUID casuale generato nel browser e tenuto solo in memoria:
 --   cambia a ogni caricamento di pagina, quindi non permette di riconoscere
 --   la stessa persona tra una visita e l'altra.
--- - source è solo una categoria (google_ads, google_organic, direct, social, other)
+-- - source è solo una categoria (google_ads, google_organic, meta, direct, social, other)
 --   ricavata nel browser; il referrer e il gclid non arrivano mai al server.
 -- - env è deciso dal server (VERCEL_ENV), non dal browser.
 -- - I CHECK sotto rifiutano qualunque valore fuori dalla whitelist, così anche
@@ -26,11 +26,18 @@ create table if not exists public.landing_events (
   visit_id   text not null check (visit_id ~ '^[a-zA-Z0-9-]{8,40}$'),
   event      text not null check (event in ('pageview', 'scroll', 'engaged', 'cta_click')),
   path       text not null check (left(path, 1) = '/' and char_length(path) <= 200),
-  source     text not null check (source in ('google_ads', 'google_organic', 'direct', 'social', 'other')),
+  source     text not null check (source in ('google_ads', 'google_organic', 'meta', 'direct', 'social', 'other')),
   device     text not null check (device in ('mobile', 'tablet', 'desktop')),
   label      text not null default '' check (char_length(label) <= 40),
   value      integer not null default 0 check (value between 0 and 86400)
 );
+
+-- AGGIORNAMENTO (dicembre 2026): sorgente "meta" per le campagne con utm_source=meta.
+-- Sulle tabelle create prima di questa modifica il CHECK su source non la ammette:
+-- queste righe lo sostituiscono. Si possono rieseguire senza problemi.
+alter table public.landing_events drop constraint if exists landing_events_source_check;
+alter table public.landing_events add constraint landing_events_source_check
+  check (source in ('google_ads', 'google_organic', 'meta', 'direct', 'social', 'other'));
 
 -- PERMESSI
 -- Nei nuovi progetti Supabase le tabelle create nello schema public NON sono più
